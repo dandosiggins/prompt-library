@@ -41,3 +41,38 @@ Agents are just versioned text files: they can be reviewed in pull
 requests, improved over time, copied between projects, and rebuilt from
 scratch in minutes with a good description. Nothing about them is locked
 in or mysterious.
+
+# Agent Files: Naming and Display
+
+## The pattern
+The file `Inspector.agent.md` shows up in the agent picker as just
+"Inspector." The `.agent.md` extension is plumbing — it's how VS Code
+recognizes "this file is an agent" and includes it in the picker. Once
+recognized, only the name is displayed. (Same idea as a browser showing
+a page title instead of "index.html".)
+
+## Where the display name really comes from
+The `name:` line in the file's frontmatter is the true display name —
+by convention it matches the filename, but if you edit `name: Inspector`
+to `name: The Inspector`, the picker updates to show "The Inspector"
+regardless of the filename.
+
+## The same pattern across the .github folder
+- `something.agent.md`  → an agent named "something" in the picker
+- `something.prompt.md` → a slash command `/something` in chat
+- `copilot-instructions.md` → no name shown; applies invisibly to
+  every Copilot interaction in the repo
+
+## Practical upshot
+A team's agent roster is literally a folder of files: create
+`planner.agent.md`, `builder.agent.md`, `security-reviewer.agent.md`
+in `.github/agents/`, and the picker reads Planner / Builder /
+Security Reviewer for everyone who clones the repo.
+
+## Troubleshooting
+If a newly created agent doesn't appear in the picker:
+1. Check the dropdown that says "Agent" — that IS the picker.
+2. Reload the window (Ctrl+Shift+P → "Developer: Reload Window")
+   to force a rescan.
+3. Or skip the picker: start the message with "Use the [name] agent
+   for this:" — the description-based routing will find it.
